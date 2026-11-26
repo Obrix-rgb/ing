@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yüreğir Halıcılar AHL · Sunum</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/oswald@5.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.2.6/index.css">
+<style>
+  :root{
+    --navy:#0E2A54; --navy2:#081A34; --navy3:#133661;
+    --red:#C8202C; --red2:#E0333F;
+    --paper:#F7F9FC; --line:#E1E8F1; --ink:#33405A; --muted:#77839A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:#070B12;font-family:'Inter Variable',Inter,'Segoe UI',Arial,sans-serif;
+    color:var(--ink);overflow:hidden}
+  body[data-lang="tr"] .en{display:none!important}
+  body[data-lang="en"] .tr{display:none!important}
+
+  /* ---------- sahne ---------- */
+  .stage{position:fixed;inset:0 0 62px 0;display:flex;align-items:center;justify-content:center;
+    padding:16px}
+  .wrap{position:relative;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.07);
+    border-radius:4px;overflow:hidden;background:#fff}
+  .deck{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:top left;
+    background:#fff;overflow:hidden}
+
+  .slide{position:absolute;inset:0;padding:64px 72px;background:#fff;
+    opacity:0;visibility:hidden;transform:translateX(26px);
+    transition:opacity .42s ease,transform .42s ease,visibility .42s}
+  .slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
+  .slide.dark{background:linear-gradient(158deg,#153A66 0%,#0C2447 56%,#081A34 100%);color:#fff}
+  .slide.dark::after{content:'';position:absolute;right:-140px;bottom:-220px;width:520px;height:520px;
+    border-radius:50%;background:radial-gradient(circle,rgba(200,32,44,.22),transparent 62%);pointer-events:none}
+
+  /* ---------- ortak parçalar ---------- */
+  .kick{display:flex;align-items:center;gap:11px;font-family:'Oswald Variable',Oswald,sans-serif;
+    font-size:12.5px;letter-spacing:3.1px;text-transform:uppercase;color:var(--red);font-weight:600}
+  .kick i{width:26px;height:2px;background:var(--red);display:block}
+  .st{font-family:'Oswald Variable',Oswald,sans-serif;font-weight:600;font-size:44px;line-height:1.06;
+    letter-spacing:.2px;color:var(--navy);margin:16px 0 0;text-transform:uppercase}
+  .st em{font-style:normal;color:var(--red)}
+  .sd{font-size:16px;line-height:1.6;color:var(--muted);margin:12px 0 0;max-width:78ch}
+  .footmark{position:absolute;left:72px;bottom:26px;font-size:10.5px;letter-spacing:1.6px;
+    text-transform:uppercase;color:#9AA6B8;font-weight:700}
+  .footmark b{color:var(--navy);font-weight:800}
+
+  /* ---------- 1 · kapak ---------- */
+  .cover{background:linear-gradient(158deg,#153A66 0%,#0C2447 56%,#081A34 100%);color:#fff;
+    padding:0;overflow:hidden}
+  .cover .bars{position:absolute;left:0;top:0;width:9px;height:720px;background:var(--red)}
+  .cover .ring{position:absolute;left:-170px;bottom:-230px;width:560px;height:560px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.08)}
+  .cover .ring::after{content:'';position:absolute;inset:70px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.06)}
+  .cover .glow{position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(200,32,44,.2),transparent 62%)}
+  .cvhead{position:absolute;left:64px;top:52px;display:flex;align-items:center;gap:16px}
+  .plate{background:#fff;border-radius:50%;display:grid;place-items:center;overflow:hidden;flex:none;
+    box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .plate.a{width:58px;height:58px;padding:6px}
+  .plate.b{width:96px;height:96px;padding:9px}
+  .plate img{width:100%;height:100%;object-fit:contain;display:block}
+  .plate .fb{display:none;font-family:'Oswald Variable',Oswald,sans-serif;font-weight:700;
+    color:var(--navy);font-size:12px}
+  .plate.nofile img{display:none}
+  .plate.nofile .fb{display:block}
+  .cvhead .mi{font-size:11px;letter-spacing:1.9px;text-transform:uppercase;color:rgba(255,255,255,.72);
+    font-weight:600;line-height:1.6}
+  .cvhead .mi b{display:block;color:#fff;letter-spacing:2.4px;font-weight:800;margin-top:3px}
+  .cvmeta{position:absolute;right:64px;top:56px;text-align:right}
+  .cvmeta .y{font-family:'Oswald Variable',Oswald,sans-serif;font-size:15px;letter-spacing:3px;color:#fff}
+  .cvmeta .p{font-size:10.5px;letter-spacing:2.4px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:6px}
+
+  .cvbody{position:absolute;left:64px;top:196px;width:700px}
+  .cvbody h1{font-family:'Oswald Variable',Oswald,Impact,sans-serif;font-weight:600;
+    font-size:96px;line-height:.94;letter-spacing:.5px;margin:0;text-transform:uppercase;color:#fff}
+  .cvbody .l3{margin-top:22px;font-family:'Oswald Variable',Oswald,sans-serif;font-size:30px;
+    letter-spacing:11px;text-transform:uppercase;color:#fff}
+  .cvbody .l4{margin-top:8px;font-size:11.5px;letter-spacing:5px;text-transform:uppercase;
+    color:#9FB6D6;font-weight:600}
+  .cvbody .rule{width:74px;height:3px;background:var(--red);margin:30px 0 0}
+  .cvbody .motto{margin-top:24px;font-family:'Oswald Variable',Oswald,sans-serif;font-weight:400;
+    font-size:27px;line-height:1.3;color:#F4C9CC;max-width:600px}
+  .cvchips{position:absolute;left:64px;bottom:56px;display:flex;gap:8px;flex-wrap:wrap;max-width:660px}
+  .cvchips span{font-size:11px;font-weight:700;letter-spacing:.4px;color:#CBD9EC;
+    border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 13px}
+  .cvart{position:absolute;right:26px;bottom:0;width:520px;height:640px}
+  .cvart svg{width:100%;height:100%;display:block}
+
+  /* ---------- 2 · rakamlar ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+  .stat{border-top:3px solid var(--navy);padding-top:16px}
+  .stat .v{font-family:'Oswald Variable',Oswald,sans-serif;font-weight:600;font-size:74px;
+    line-height:.92;color:var(--navy);letter-spacing:-1px}
+  .stat .l{display:block;margin-top:12px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+    font-weight:800;color:var(--muted)}
+  .stat .n{display:block;margin-top:9px;font-size:12.5px;line-height:1.5;color:#5B6A84}
+  .qstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+  .qcard{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--red);
+    padding:16px 18px;border-radius:0 8px 8px 0}
+  .qcard .t{font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;font-weight:800;color:var(--red)}
+  .qcard .b{font-size:14px;line-height:1.5;color:var(--navy);font-weight:600;margin-top:6px}
+
+  /* ---------- 3 · vizyon ---------- */
+  .vm{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
+  .vm .lbl{font-size:11px;letter-spacing:1.9px;text-transform:uppercase;font-weight:800;color:var(--red)}
+  .vm h3{font-family:'Oswald Variable',Oswald,sans-serif;font-weight:600;font-size:22px;
+    text-transform:uppercase;letter-spacing:.6px;color:var(--navy);margin:10px 0 0}
+  .vm p{font-size:16.5px;line-height:1.72;color:var(--ink);margin:14px 0 0}
+  .vm .mark{font-family:'Oswald Variable',Oswald,sans-serif;font-size:54px;line-height:.6;
+    color:rgba(14,42,84,.14);display:block}
+  .vmstrip{position:absolute;left:72px;right:72px;bottom:74px;background:var(--navy);color:#fff;
+    padding:20px 26px;display:flex;align-items:center;gap:20px;border-left:5px solid var(--red)}
+  .vmstrip .q{font-family:'Oswald Variable',Oswald,sans-serif;font-size:20px;color:#F4C9CC;flex:1}
+  .vmstrip .s{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#9FB6D6;font-weight:700}
+
+  /* ---------- 4 · kampüs ---------- */
+  .campus{display:grid;grid-template-columns:600px 1fr;gap:44px;margin-top:30px;align-items:start}
+  .planbox{background:#EEF3F9;border-radius:12px;padding:10px}
+  .planbox svg{display:block;width:100%;height:auto}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:10.5px;color:var(--muted)}
+  .legend i{display:inline-block;width:9px;height:9px;background:var(--red);margin-right:5px;border-radius:2px}
+  .flist{display:grid;gap:16px}
+  .fgrp{border-bottom:1px solid var(--line);padding-bottom:12px}
+  .fgrp:last-child{border:0}
+  .fgrp .gh{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;font-weight:800;color:var(--red)}
+  .fgrp ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+  .fgrp li{position:relative;padding-left:17px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+  .fgrp li::before{content:'';position:absolute;left:0;top:8px;width:6px;height:6px;background:var(--navy)}
+  .fgrp li b{color:var(--navy);font-weight:800}
+
+  /* ---------- 5 · okul günü ---------- */
+  .tl{position:relative;margin-top:56px;height:130px}
+  .tl .line{position:absolute;left:0;right:0;top:52px;height:2px;background:var(--line)}
+  .tl .fill{position:absolute;left:0;top:52px;height:2px;background:var(--red)}
+  .tl .dot{position:absolute;top:46px;width:14px;height:14px;border-radius:50%;background:#fff;
+    border:3px solid var(--navy);transform:translateX(-7px)}
+  .tl .dot.end{border-color:var(--red)}
+  .tl .cap{position:absolute;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap}
+  .tl .cap b{display:block;font-family:'Oswald Variable',Oswald,sans-serif;font-size:26px;color:var(--navy)}
+  .tl .cap span{display:block;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;
+    color:var(--muted);font-weight:800;margin-top:4px}
+  .tl .mid{position:absolute;left:50%;top:74px;transform:translateX(-50%);text-align:center;
+    font-size:11.5px;color:var(--muted)}
+  .tl .mid b{color:var(--navy);font-weight:800;font-size:13px}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:26px}
+  .pill{border-top:3px solid var(--red);padding-top:16px}
+  .pill .n{font-family:'Oswald Variable',Oswald,sans-serif;font-size:12px;letter-spacing:2px;color:var(--red)}
+  .pill h4{font-family:'Oswald Variable',Oswald,sans-serif;font-size:20px;text-transform:uppercase;
+    letter-spacing:.5px;color:var(--navy);margin:9px 0 0;font-weight:600}
+  .pill p{font-size:14px;line-height:1.6;color:var(--ink);margin:9px 0 0}
+
+  /* ---------- 6 · projeler ---------- */
+  .projs{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}
+  .proj{border:1px solid var(--line);border-top:4px solid var(--navy);padding:24px 22px;background:#fff;
+    min-height:296px;display:flex;flex-direction:column}
+  .proj .n{font-family:'Oswald Variable',Oswald,sans-serif;font-size:12px;letter-spacing:2px;color:var(--red)}
+  .proj h4{font-family:'Oswald Variable',Oswald,sans-serif;font-size:24px;text-transform:uppercase;
+    letter-spacing:.4px;color:var(--navy);margin:10px 0 0;font-weight:600;line-height:1.15}
+  .proj .tag{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);
+    font-weight:800;margin-top:8px}
+  .proj p{font-size:13.5px;line-height:1.58;color:var(--ink);margin:14px 0 0}
+  .proj .src{margin-top:auto;padding-top:12px;font-size:11px;color:var(--red);font-weight:800;
+    letter-spacing:.4px}
+  .award{position:absolute;left:72px;right:72px;bottom:66px;display:flex;align-items:center;gap:16px;
+    background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--red);
+    padding:14px 20px;font-size:13px;color:var(--navy)}
+  .award b{font-weight:800}
+  .award .tagm{margin-left:auto;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;
+    color:var(--muted);font-weight:800}
+
+  /* ---------- 7 · LGS ---------- */
+  .adm{display:grid;grid-template-columns:780px 1fr;gap:44px;margin-top:26px;align-items:start}
+  .chart{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;padding-top:8px}
+  .col{display:flex;flex-direction:column;align-items:center}
+  .stack{height:250px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:100%}
+  .bv{font-family:'Oswald Variable',Oswald,sans-serif;font-size:14px;color:#8794A9;font-weight:500;
+    margin-bottom:7px}
+  .bf{width:78px;background:#D6DFEE;border-radius:7px 7px 2px 2px}
+  .col.hl .bf{background:linear-gradient(180deg,#1B3A6B,#0E2A54)}
+  .col.hl .bv{color:var(--red);font-weight:600;font-size:16px}
+  .bl{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.6px;margin-top:10px}
+  .col.hl .bl{color:var(--navy)}
+  .basis{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:6px;font-size:11px;
+    color:var(--muted);text-align:center}
+  .basis b{display:block;color:var(--ink);font-weight:700;font-size:12px}
+  .hlbox{background:linear-gradient(160deg,#153A66,#0C2447 60%,#081A34);color:#fff;padding:26px 24px;
+    border-left:5px solid var(--red)}
+  .hlbox .k{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:#F2A8AC;font-weight:800}
+  .hlbox .n{font-family:'Oswald Variable',Oswald,sans-serif;font-size:52px;line-height:1;margin-top:10px}
+  .hlbox .d{font-size:12.5px;line-height:1.6;color:#CBD7E9;margin-top:10px}
+  .hlbox .r{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);
+    display:grid;gap:9px;font-size:12px;color:#DCE6F5}
+  .hlbox .r div{display:flex;justify-content:space-between;gap:10px}
+  .hlbox .r b{font-weight:800;color:#fff}
+  .discl{position:absolute;left:72px;right:72px;bottom:58px;font-size:10.5px;line-height:1.5;
+    color:#98A4B7;border-top:1px solid var(--line);padding-top:10px}
+
+  /* ---------- 8 · kapanış ---------- */
+  .close{display:grid;grid-template-columns:1fr 420px;gap:56px;margin-top:20px;align-items:start}
+  .close h2{font-family:'Oswald Variable',Oswald,sans-serif;font-weight:600;font-size:52px;
+    line-height:1.04;text-transform:uppercase;color:var(--navy);margin:18px 0 0}
+  .close h2 em{font-style:normal;color:var(--red)}
+  .clist{display:grid;gap:0;margin-top:26px}
+  .crow{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+  .crow:last-child{border:0}
+  .crow .k{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;
+    color:var(--muted);width:104px;flex:none;padding-top:3px}
+  .crow .v{font-size:14.5px;line-height:1.5;color:var(--navy);font-weight:600}
+  .crow .v small{display:block;font-weight:500;color:#5B6A84;font-size:12.5px;margin-top:2px}
+  .qrcard{background:var(--paper);border:1px solid var(--line);padding:24px;text-align:center}
+  .qrcard #qr{display:inline-block;background:#fff;padding:8px;border:1px solid var(--line);line-height:0}
+  .qrcard #qr img,.qrcard #qr canvas{display:block;width:150px!important;height:150px!important}
+  .qrcard .qt{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);
+    font-weight:800;margin-top:14px}
+  .qrcard .qu{font-family:'Oswald Variable',Oswald,sans-serif;font-size:16px;color:var(--navy);margin-top:6px}
+  .qrcard .em{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;gap:12px}
+  .qrcard .em span{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);
+    font-weight:700;text-align:left;line-height:1.5}
+
+  /* ---------- alt çubuk ---------- */
+  .nav{position:fixed;left:0;right:0;bottom:0;height:62px;z-index:50;display:flex;align-items:center;
+    gap:14px;padding:0 16px;background:#0B121B;border-top:1px solid #1E2731}
+  .nb{width:36px;height:36px;border-radius:9px;border:1px solid #2B3644;background:#131C26;color:#DCE6F5;
+    font-size:15px;cursor:pointer;display:grid;place-items:center;transition:.15s}
+  .nb:hover:not(:disabled){background:var(--navy);border-color:var(--navy);color:#fff}
+  .nb:disabled{opacity:.32;cursor:default}
+  .cnt{font-family:'Oswald Variable',Oswald,sans-serif;font-size:13px;letter-spacing:1.6px;color:#8FA0B6;
+    min-width:58px;text-align:center}
+  .cnt b{color:#fff;font-size:15px}
+  .prog{flex:1;height:4px;border-radius:999px;background:#1B2530;overflow:hidden}
+  .prog i{display:block;height:100%;width:12.5%;background:linear-gradient(90deg,var(--navy3),var(--red));
+    transition:width .35s}
+  .nsp{flex:1}
+  .lng{display:flex;background:#131C26;border:1px solid #2B3644;border-radius:8px;padding:2px}
+  .lng button{background:none;border:0;color:#8FA0B6;font:inherit;font-size:10.5px;font-weight:800;
+    letter-spacing:.8px;padding:6px 9px;border-radius:6px;cursor:pointer}
+  .lng button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+  .tb{font:inherit;font-size:11.5px;font-weight:700;color:#C7D5E8;background:none;
+    border:1px solid #2B3644;border-radius:8px;padding:8px 11px;cursor:pointer;white-space:nowrap}
+  .tb:hover{background:#1A2430;color:#fff}
+  .tb.on{background:var(--red);border-color:var(--red);color:#fff}
+
+  /* ---------- paneller ---------- */
+  .panel{position:fixed;z-index:70;background:#0E1620;border:1px solid #23303E;color:#DCE6F5;
+    box-shadow:0 24px 60px rgba(0,0,0,.6);display:none}
+  .panel.open{display:block}
+  #notes{left:0;right:0;bottom:62px;max-height:44vh;overflow:auto;padding:18px 22px;
+    border-left:0;border-right:0}
+  #notes .nh{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--red);font-weight:800;
+    margin-bottom:8px}
+  #notes .nt{font-size:15px;line-height:1.65;color:#D6E1EF}
+  #notes .nk{margin-top:10px;font-size:11px;color:#7F8FA4}
+  #toc{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);padding:18px 18px 12px;
+    border-radius:12px}
+  #toc .th{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  #toc .th b{font-family:'Oswald Variable',Oswald,sans-serif;font-size:14px;letter-spacing:2px;
+    text-transform:uppercase;color:#fff}
+  #toc .th button{background:none;border:0;color:#8FA0B6;font-size:18px;cursor:pointer}
+  #toc ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:60vh;overflow:auto}
+  #toc li button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:none;
+    border:1px solid transparent;border-radius:8px;padding:9px 11px;color:#C7D5E8;font:inherit;
+    font-size:13.5px;cursor:pointer}
+  #toc li button:hover{background:#16212C;border-color:#2B3644;color:#fff}
+  #toc li button.cur{background:var(--navy);border-color:var(--navy);color:#fff}
+  #toc li span.n{font-family:'Oswald Variable',Oswald,sans-serif;font-size:12px;color:var(--red);
+    min-width:16px}
+  #toc li button.cur span.n{color:#F2A8AC}
+  .scrim{position:fixed;inset:0;background:rgba(4,8,14,.6);z-index:65;display:none}
+  .scrim.open{display:block}
+
+  .keyhint{position:absolute;right:64px;bottom:56px;font-size:10.5px;letter-spacing:1.3px;
+    text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:700;text-align:right;line-height:1.7}
+  .keyhint kbd{font-family:inherit;border:1px solid rgba(255,255,255,.28);border-radius:4px;
+    padding:1px 5px;color:rgba(255,255,255,.72);font-size:10px}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+  @media (max-width:760px){
+    .tb span.lbl{display:none}
+    #notes{max-height:52vh}
+  }
+
+  /* ---------- yazdırma: her slayt bir sayfa ---------- */
+  @media print{
+    @page{size:338.7mm 190.5mm;margin:0}
+    html,body{overflow:visible;background:#fff;height:auto}
+    .nav,.panel,.scrim,.keyhint{display:none!important}
+    .stage{position:static;display:block;padding:0}
+    .wrap{box-shadow:none;border-radius:0;width:1280px!important;height:auto!important;overflow:visible}
+    .deck{position:static;transform:none!important;width:1280px;height:auto;overflow:visible}
+    .slide{position:relative;width:1280px;height:720px;opacity:1!important;visibility:visible!important;
+      transform:none!important;page-break-after:always;break-after:page}
+    .slide:last-child{page-break-after:auto}
+  }
+</style>
+</head>
+<body data-lang="en">
+
+<!-- ================= GLOBAL SEMBOLLER ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="stB" viewBox="0 0 100 220">
+      <rect x="34" y="136" width="14" height="66" rx="3.5" fill="#16243D"/>
+      <rect x="52" y="136" width="14" height="66" rx="3.5" fill="#16243D"/>
+      <rect x="29.5" y="199" width="21" height="12" rx="4.5" fill="#0C1526"/>
+      <rect x="49.5" y="199" width="21" height="12" rx="4.5" fill="#0C1526"/>
+      <path d="M37 78C41 70 45 67 50 67s9 3 13 11l7 56c-13 7-27 7-40 0z" fill="var(--shirt,#C8202C)"/>
+      <path d="M30 134c13 7 27 7 40 0l.8 4.5c-13.8 7-27.8 7-41.6 0z" fill="#000" opacity=".13"/>
+      <path d="M43.5 72 50 86l6.5-14L53 69.5 50 78l-3-8.5z" fill="#F3F7FD"/>
+      <rect x="20" y="76" width="11" height="58" rx="5.5" fill="var(--shirt,#C8202C)" transform="rotate(6 25.5 76)"/>
+      <rect x="69" y="76" width="11" height="58" rx="5.5" fill="var(--shirt,#C8202C)" transform="rotate(-6 74.5 76)"/>
+      <circle cx="23.6" cy="136" r="5.8" fill="var(--skin,#E9C3A4)"/>
+      <circle cx="76.4" cy="136" r="5.8" fill="var(--skin,#E9C3A4)"/>
+      <rect x="45" y="57" width="10" height="14" rx="4" fill="var(--skin,#E9C3A4)" opacity=".92"/>
+      <circle cx="50" cy="42" r="18" fill="var(--skin,#E9C3A4)"/>
+      <path d="M32 43a18 18 0 0 1 36 0c0-14-7-21-18-21s-18 7-18 21z" fill="var(--hair,#201812)"/>
+      <circle cx="44" cy="43" r="1.7" fill="#201812"/><circle cx="56" cy="43" r="1.7" fill="#201812"/>
+      <path d="M46 49.5q4 3.2 8 0" stroke="#B87C55" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="stG" viewBox="0 0 100 220">
+      <path d="M31 44c0-24 38-24 38 0l4 52c-8 5-38 5-46 0z" fill="var(--hair,#2A1C12)"/>
+      <path d="M30 130h40l8 42c-18 7-38 7-56 0z" fill="#16243D"/>
+      <rect x="38.5" y="166" width="9.5" height="35" rx="4" fill="var(--skin,#E9C3A4)" opacity=".95"/>
+      <rect x="52" y="166" width="9.5" height="35" rx="4" fill="var(--skin,#E9C3A4)" opacity=".95"/>
+      <rect x="30.5" y="199" width="18" height="12" rx="4.5" fill="#0C1526"/>
+      <rect x="50" y="199" width="18" height="12" rx="4.5" fill="#0C1526"/>
+      <path d="M37 78c4-8 8-11 13-11s9 3 13 11l5 50c-11 6-25 6-36 0z" fill="var(--shirt,#C8202C)"/>
+      <path d="M32 128c11 6 25 6 36 0l.6 4c-11.6 6-25.6 6-37.2 0z" fill="#000" opacity=".13"/>
+      <path d="M43.5 72 50 86l6.5-14L53 69.5 50 78l-3-8.5z" fill="#F3F7FD"/>
+      <rect x="21" y="76" width="10.5" height="56" rx="5.2" fill="var(--shirt,#C8202C)" transform="rotate(7 26 76)"/>
+      <rect x="68.5" y="76" width="10.5" height="56" rx="5.2" fill="var(--shirt,#C8202C)" transform="rotate(-7 74 76)"/>
+      <circle cx="24" cy="133" r="5.6" fill="var(--skin,#E9C3A4)"/>
+      <circle cx="76" cy="133" r="5.6" fill="var(--skin,#E9C3A4)"/>
+      <rect x="45" y="57" width="10" height="14" rx="4" fill="var(--skin,#E9C3A4)" opacity=".92"/>
+      <circle cx="50" cy="42" r="18" fill="var(--skin,#E9C3A4)"/>
+      <path d="M32 43a18 18 0 0 1 36 0c0-13-6-21-18-21s-18 8-18 21z" fill="var(--hair,#2A1C12)"/>
+      <circle cx="44" cy="43" r="1.7" fill="#201812"/><circle cx="56" cy="43" r="1.7" fill="#201812"/>
+      <path d="M46 49.5q4 3.2 8 0" stroke="#B87C55" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="books" viewBox="0 0 100 220">
+      <rect x="29" y="104" width="42" height="9" rx="1.6" fill="#F4F7FB"/>
+      <rect x="31" y="113" width="39" height="8" rx="1.6" fill="#C8202C"/>
+      <rect x="30" y="121" width="41" height="8.5" rx="1.6" fill="#1B3A6B"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+  <div class="wrap" id="wrap">
+    <div class="deck" id="deck">
+
+      <!-- ============ 1 · KAPAK ============ -->
+      <section class="slide cover active" aria-label="Cover">
+        <span class="bars"></span><span class="ring"></span><span class="glow"></span>
+
+        <div class="cvhead">
+          <span class="plate a">
+            <img class="mebimg" alt="Ministry of National Education emblem"
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Milli_E%C4%9Fitim_Bakanl%C4%B1%C4%9F%C4%B1_Logo.svg/512px-Milli_E%C4%9Fitim_Bakanl%C4%B1%C4%9F%C4%B1_Logo.svg.png"
+              onerror="logoFail(this)">
+            <span class="fb">MEB</span>
+          </span>
+          <div class="mi">
+            <span class="en">Republic of Türkiye · Ministry of National Education</span>
+            <span class="tr">T.C. Millî Eğitim Bakanlığı</span>
+            <b>Adana / Yüreğir</b>
+          </div>
+        </div>
+
+        <div class="cvmeta">
+          <div class="y">2026 – 2027</div>
+          <div class="p">Adana · Türkiye</div>
+        </div>
+
+        <div class="cvbody">
+          <h1>Yüreğir<br>Halıcılar</h1>
+          <div class="l3">Anadolu Lisesi</div>
+          <div class="l4">Anatolian High School</div>
+          <div class="rule"></div>
+          <p class="motto">
+            <span class="en">“Where education turns into love.”</span>
+            <span class="tr">“Eğitimin sevgiye dönüştüğü yer.”</span>
+          </p>
+        </div>
+
+        <div class="cvchips">
+          <span><span class="en">Public Anatolian high school</span><span class="tr">Devlet Anadolu lisesi</span></span>
+          <span><span class="en">Full day · 08:30–15:40</span><span class="tr">Tam gün · 08.30–15.40</span></span>
+          <span>Erasmus+</span>
+          <span><span class="en">580 students</span><span class="tr">580 öğrenci</span></span>
+        </div>
+
+        <figure class="cvart">
+          <svg viewBox="0 0 700 860" preserveAspectRatio="xMidYMax meet" aria-label="Students in red and navy uniforms">
+            <line x1="10" y1="850" x2="690" y2="850" stroke="#2E4A70" stroke-width="2"/>
+            <g fill="#9FB6D6" opacity=".12">
+              <ellipse cx="118" cy="850" rx="52" ry="7"/><ellipse cx="300" cy="850" rx="56" ry="7"/>
+              <ellipse cx="470" cy="850" rx="52" ry="7"/><ellipse cx="612" cy="850" rx="48" ry="7"/>
+            </g>
+            <g transform="translate(118,850) scale(2.5) translate(-50,-211)" style="--shirt:#C8202C;--skin:#E9C3A4;--hair:#201812">
+              <use href="#stB" width="100" height="220"/>
+            </g>
+            <g transform="translate(300,850) scale(2.7) translate(-50,-211)" style="--shirt:#1B3A6B;--skin:#D9A87F;--hair:#3B2A1B">
+              <use href="#stG" width="100" height="220"/><use href="#books" width="100" height="220"/>
+            </g>
+            <g transform="translate(470,850) scale(2.5) translate(-50,-211)" style="--shirt:#C8202C;--skin:#C98F63;--hair:#14100D">
+              <use href="#stG" width="100" height="220"/>
+            </g>
+            <g transform="translate(612,850) scale(2.6) translate(-50,-211)" style="--shirt:#1B3A6B;--skin:#E3B792;--hair:#4A3524">
+              <use href="#stB" width="100" height="220"/>
+            </g>
+          </svg>
+        </figure>
+
+        <div class="keyhint">
+          <span class="en"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>F</kbd> fullscreen · <kbd>N</kbd> notes</span>
+          <span class="tr"><kbd>←</kbd> <kbd>→</kbd> gezin · <kbd>F</kbd> tam ekran · <kbd>N</kbd> notlar</span>
+        </div>
+      </section>
+
+      <!-- ============ 2 · RAKAMLAR ============ -->
+      <section class="slide" aria-label="At a glance">
+        <div class="kick"><i></i><span class="en">At a glance</span><span class="tr">Genel bakış</span></div>
+        <h2 class="st"><span class="en">The school in four numbers</span><span class="tr">Okul, dört rakamda</span></h2>
+        <p class="sd">
+          <span class="en">Official figures published by the school for the 2026–2027 year.</span>
+          <span class="tr">Okulun 2026–2027 yılı için yayımladığı resmî veriler.</span>
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="v">580</div>
+            <span class="l"><span class="en">Students</span><span class="tr">Öğrenci</span></span>
+            <span class="n"><span class="en">About 22 per classroom.</span><span class="tr">Derslik başına yaklaşık 22.</span></span>
+          </div>
+          <div class="stat">
+            <div class="v">43</div>
+            <span class="l"><span class="en">Teachers</span><span class="tr">Öğretmen</span></span>
+            <span class="n"><span class="en">About 13.5 students per teacher.</span><span class="tr">Öğretmen başına yaklaşık 13,5 öğrenci.</span></span>
+          </div>
+          <div class="stat">
+            <div class="v">26</div>
+            <span class="l"><span class="en">Classrooms</span><span class="tr">Derslik</span></span>
+            <span class="n"><span class="en">Full-day timetable, five days a week.</span><span class="tr">Tam gün program, haftada beş gün.</span></span>
+          </div>
+          <div class="stat">
+            <div class="v">3.955</div>
+            <span class="l"><span class="en">Library books</span><span class="tr">Kütüphane kitabı</span></span>
+            <span class="n"><span class="en">One library on campus.</span><span class="tr">Kampüste bir kütüphane.</span></span>
+          </div>
+        </div>
+
+        <div class="qstrip">
+          <div class="qcard">
+            <div class="t"><span class="en">Language</span><span class="tr">Dil</span></div>
+            <div class="b"><span class="en">English is the first foreign language.</span><span class="tr">Birinci yabancı dil İngilizce.</span></div>
+          </div>
+          <div class="qcard">
+            <div class="t"><span class="en">Infrastructure</span><span class="tr">Altyapı</span></div>
+            <div class="b"><span class="en">Fatih Project fibre network on campus.</span><span class="tr">Kampüste Fatih Projesi fiber ağı.</span></div>
+          </div>
+          <div class="qcard">
+            <div class="t"><span class="en">Boarding</span><span class="tr">Pansiyon</span></div>
+            <div class="b"><span class="en">Day school — no boarding.</span><span class="tr">Gündüzlü okul — pansiyon yok.</span></div>
+          </div>
+        </div>
+
+        <div class="footmark"><b>Yüreğir Halıcılar Anadolu Lisesi</b> · 2026–2027</div>
+      </section>
+
+      <!-- ============ 3 · VİZYON / MİSYON ============ -->
+      <section class="slide" aria-label="Vision and mission">
+        <div class="kick"><i></i><span class="en">Vision &amp; mission</span><span class="tr">Vizyon ve misyon</span></div>
+        <h2 class="st"><span class="en">What the school is for</span><span class="tr">Okul ne için var</span></h2>
+
+        <div class="vm">
+          <div>
+            <span class="mark">“</span>
+            <div class="lbl"><span class="en">Vision</span><span class="tr">Vizyon</span></div>
+            <h3><span class="en">A centre of attention</span><span class="tr">İlgi odağı olan bir okul</span></h3>
+            <p>
+              <span class="en">To be a contemporary educational institution that delivers quality education within the Anatolian high school system, where love turns into education, and that has become a centre of attention through its social, cultural, scientific and sporting activities.</span>
+              <span class="tr">Sevginin eğitime dönüştüğü bir okul olarak Anadolu liseleri kapsamında kaliteli eğitim veren, gerçekleştirdiği sosyal, kültürel, bilimsel ve sportif faaliyetlerle ilgi odağı hâline gelmiş çağdaş bir eğitim kurumu olmak.</span>
+            </p>
+          </div>
+          <div>
+            <span class="mark">“</span>
+            <div class="lbl"><span class="en">Mission</span><span class="tr">Misyon</span></div>
+            <h3><span class="en">Individuals with direction</span><span class="tr">Yönü olan bireyler</span></h3>
+            <p>
+              <span class="en">To raise individuals who work in line with their talents, keep high mental and physical energy, want to improve continuously, have self-confidence and a sense of responsibility, can reach contemporary knowledge, keep up with positive developments in the world, and are useful both to themselves and to the society they live in.</span>
+              <span class="tr">Öğrencilerimizi yetenekleri doğrultusunda, zihinsel ve fiziksel yüksek enerji düzeyine sahip, sürekli gelişme isteğinde, özgüven sahibi ve sorumluluklarının bilincinde, çağdaş bilgilere ulaşabilen, dünyadaki olumlu gelişmelere ayak uydurabilen, kendine ve yaşadığı topluma yararlı bireyler olarak yetiştirmek.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="vmstrip">
+          <div class="q"><span class="en">“Where education turns into love.”</span><span class="tr">“Eğitimin sevgiye dönüştüğü yer.”</span></div>
+          <div class="s"><span class="en">School motto</span><span class="tr">Okulun sloganı</span></div>
+        </div>
+      </section>
+
+      <!-- ============ 4 · KAMPÜS ============ -->
+      <section class="slide" aria-label="Campus">
+        <div class="kick"><i></i><span class="en">Campus</span><span class="tr">Kampüs</span></div>
+        <h2 class="st"><span class="en">Nine spaces, one campus</span><span class="tr">Dokuz mekân, tek kampüs</span></h2>
+
+        <div class="campus">
+          <div>
+            <div class="planbox">
+              <svg viewBox="0 0 560 360" role="img" aria-label="Schematic campus plan">
+                <rect width="560" height="360" rx="10" fill="#E9EFF7"/>
+                <g stroke="#DCE6F1" stroke-width="1">
+                  <path d="M0 100h560M0 200h560M0 300h560M100 0v360M200 0v360M300 0v360M400 0v360M500 0v360"/>
+                </g>
+                <rect x="452" y="40" width="76" height="240" rx="8" fill="#E2EFE6" stroke="#C9E0D1"/>
+                <g fill="#B4D6BE">
+                  <circle cx="474" cy="72" r="11"/><circle cx="504" cy="104" r="14"/>
+                  <circle cx="472" cy="150" r="9"/><circle cx="502" cy="196" r="12"/>
+                  <circle cx="474" cy="238" r="10"/><circle cx="502" cy="266" r="8"/>
+                </g>
+
+                <rect x="30" y="40" width="206" height="130" rx="8" fill="#fff" stroke="#C9D5E4" stroke-width="1.4"/>
+                <text x="133" y="66" font-family="Oswald, Arial" font-size="10" letter-spacing="1.4"
+                  fill="#8A97AB" text-anchor="middle">CLASSROOMS</text>
+                <g fill="#DCE6F1">
+                  <rect x="48" y="86" width="42" height="18" rx="2"/><rect x="100" y="86" width="42" height="18" rx="2"/>
+                  <rect x="152" y="86" width="42" height="18" rx="2"/><rect x="48" y="118" width="42" height="18" rx="2"/>
+                  <rect x="100" y="118" width="42" height="18" rx="2"/><rect x="152" y="118" width="42" height="18" rx="2"/>
+                  <rect x="48" y="150" width="42" height="12" rx="2"/><rect x="100" y="150" width="42" height="12" rx="2"/>
+                  <rect x="152" y="150" width="42" height="12" rx="2"/>
+                </g>
+
+                <rect x="256" y="40" width="176" height="130" rx="8" fill="#fff" stroke="#C9D5E4" stroke-width="1.4"/>
+                <text x="344" y="66" font-family="Oswald, Arial" font-size="10" letter-spacing="1.4"
+                  fill="#8A97AB" text-anchor="middle">SCIENCE</text>
+                <g fill="none" stroke="#C8202C" stroke-width="1.6" opacity=".55">
+                  <rect x="274" y="88" width="40" height="26" rx="3"/><rect x="324" y="88" width="40" height="26" rx="3"/>
+                  <rect x="374" y="88" width="40" height="26" rx="3"/>
+                </g>
+                <g fill="#C8202C" opacity=".5">
+                  <circle cx="294" cy="101" r="3"/><circle cx="344" cy="101" r="3"/><circle cx="394" cy="101" r="3"/>
+                </g>
+                <text x="344" y="140" font-family="Inter, Arial" font-size="8.5" fill="#8A97AB" text-anchor="middle">
+                  physics · chemistry · biology
+                </text>
+
+                <rect x="30" y="196" width="126" height="100" rx="8" fill="#fff" stroke="#C9D5E4" stroke-width="1.4"/>
+                <text x="93" y="220" font-family="Oswald, Arial" font-size="10" letter-spacing="1.4"
+                  fill="#8A97AB" text-anchor="middle">LIBRARY</text>
+                <g fill="#DCE6F1">
+                  <rect x="46" y="234" width="94" height="7" rx="2"/><rect x="46" y="247" width="94" height="7" rx="2"/>
+                  <rect x="46" y="260" width="94" height="7" rx="2"/><rect x="46" y="273" width="62" height="7" rx="2"/>
+                </g>
+
+                <rect x="168" y="196" width="142" height="100" rx="8" fill="#fff" stroke="#C9D5E4" stroke-width="1.4"/>
+                <text x="239" y="220" font-family="Oswald, Arial" font-size="10" letter-spacing="1.4"
+                  fill="#8A97AB" text-anchor="middle">GYMNASIUM</text>
+                <ellipse cx="239" cy="262" rx="46" ry="22" fill="none" stroke="#C8202C" stroke-width="1.4" opacity=".38"/>
+                <path d="M193 262h92" stroke="#C8202C" stroke-width="1.4" opacity=".38"/>
+
+                <rect x="322" y="196" width="110" height="100" rx="8" fill="#fff" stroke="#C9D5E4" stroke-width="1.4"/>
+                <text x="377" y="220" font-family="Oswald, Arial" font-size="10" letter-spacing="1.4"
+                  fill="#8A97AB" text-anchor="middle">HALLS ×2</text>
+                <g fill="#DCE6F1">
+                  <circle cx="350" cy="252" r="6"/><circle cx="368" cy="252" r="6"/><circle cx="386" cy="252" r="6"/>
+                  <circle cx="404" cy="252" r="6"/><circle cx="359" cy="270" r="6"/><circle cx="377" cy="270" r="6"/>
+                  <circle cx="395" cy="270" r="6"/>
+                </g>
+
+                <rect x="0" y="312" width="560" height="48" fill="#DDE6F0"/>
+                <path d="M0 336h560" stroke="#C3D0DE" stroke-width="2" stroke-dasharray="16 13"/>
+                <text x="14" y="344" font-family="Oswald, Arial" font-size="9" fill="#94A2B6"
+                  letter-spacing="2">STREET · 3845</text>
+              </svg>
+            </div>
+            <div class="legend">
+              <span><i></i><span class="en">Schematic layout — not a site plan</span><span class="tr">Şematik yerleşim — vaziyet planı değil</span></span>
+            </div>
+          </div>
+
+          <div class="flist">
+            <div class="fgrp">
+              <div class="gh"><span class="en">Teaching</span><span class="tr">Eğitim</span></div>
+              <ul>
+                <li><b>26</b> <span class="en">classrooms</span><span class="tr">derslik</span></li>
+                <li><b>1</b> <span class="en">computer lab</span><span class="tr">BT sınıfı</span></li>
+                <li><b>1</b> <span class="en">art studio</span><span class="tr">resim sınıfı</span></li>
+              </ul>
+            </div>
+            <div class="fgrp">
+              <div class="gh"><span class="en">Science</span><span class="tr">Fen</span></div>
+              <ul>
+                <li><span class="en">Physics laboratory</span><span class="tr">Fizik laboratuvarı</span></li>
+                <li><span class="en">Chemistry laboratory</span><span class="tr">Kimya laboratuvarı</span></li>
+                <li><span class="en">Biology laboratory</span><span class="tr">Biyoloji laboratuvarı</span></li>
+              </ul>
+            </div>
+            <div class="fgrp">
+              <div class="gh"><span class="en">Resources</span><span class="tr">Kaynak</span></div>
+              <ul>
+                <li><b>3.955</b> <span class="en">volumes in the library</span><span class="tr">kitap, kütüphanede</span></li>
+              </ul>
+            </div>
+            <div class="fgrp">
+              <div class="gh"><span class="en">Sport &amp; events</span><span class="tr">Spor ve etkinlik</span></div>
+              <ul>
+                <li><b>1</b> <span class="en">gymnasium</span><span class="tr">spor salonu</span></li>
+                <li><b>2</b> <span class="en">multi-purpose halls</span><span class="tr">çok amaçlı salon</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footmark"><b>Source</b> · yurhal.meb.k12.tr — Okulumuz Hakkında</div>
+      </section>
+
+      <!-- ============ 5 · OKUL GÜNÜ ============ -->
+      <section class="slide" aria-label="A school day">
+        <div class="kick"><i></i><span class="en">Academic life</span><span class="tr">Akademik yaşam</span></div>
+        <h2 class="st"><span class="en">One day, seven hours ten</span><span class="tr">Bir gün, yedi saat on dakika</span></h2>
+        <p class="sd">
+          <span class="en">Lessons run through the day on a single shift. School gates open before 08:30.</span>
+          <span class="tr">Dersler tek vardiyada, gün boyu sürüyor. Okul 08.30’dan önce açılıyor.</span>
+        </p>
+
+        <div class="tl">
+          <div class="line"></div>
+          <div class="fill" style="width:78%"></div>
+          <div class="dot" style="left:0"></div>
+          <div class="dot end" style="left:78%"></div>
+
+          <div class="cap" style="left:0;transform:translateX(0)">
+            <b>08:30</b>
+            <span><span class="en">Lessons begin</span><span class="tr">Dersler başlıyor</span></span>
+          </div>
+          <div class="cap" style="left:78%;transform:translateX(-100%)">
+            <b>15:40</b>
+            <span><span class="en">Lessons end</span><span class="tr">Dersler bitiyor</span></span>
+          </div>
+
+          <div class="mid">
+            <b><span class="en">7 h 10 min</span><span class="tr">7 sa 10 dk</span></b> ·
+            <span class="en">five days a week</span><span class="tr">haftada beş gün</span>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <div class="pill">
+            <div class="n">01</div>
+            <h4><span class="en">One shift, full day</span><span class="tr">Tek vardiya, tam gün</span></h4>
+            <p><span class="en">All teaching happens between 08:30 and 15:40 — no split timetable, no afternoon shift.</span>
+               <span class="tr">Tüm eğitim 08.30–15.40 arasında — ikili öğretim yok, öğleden sonra vardiyası yok.</span></p>
+          </div>
+          <div class="pill">
+            <div class="n">02</div>
+            <h4><span class="en">English first</span><span class="tr">Önce İngilizce</span></h4>
+            <p><span class="en">English is the first foreign language across the programme, with a second language in the curriculum.</span>
+               <span class="tr">Program genelinde birinci yabancı dil İngilizce; müfredatta ikinci bir yabancı dil de var.</span></p>
+          </div>
+          <div class="pill">
+            <div class="n">03</div>
+            <h4><span class="en">Connected rooms</span><span class="tr">Bağlı derslikler</span></h4>
+            <p><span class="en">Every teaching room is on the Fatih Project’s fibre network, with interactive boards in use.</span>
+               <span class="tr">Her derslik Fatih Projesi’nin fiber ağına bağlı; etkileşimli tahtalar kullanılıyor.</span></p>
+          </div>
+        </div>
+
+        <div class="footmark"><b>Source</b> · yurhal.meb.k12.tr — Okulumuz Hakkında</div>
+      </section>
+
+      <!-- ============ 6 · PROJELER ============ -->
+      <section class="slide" aria-label="Projects">
+        <div class="kick"><i></i><span class="en">Projects &amp; awards</span><span class="tr">Projeler ve ödüller</span></div>
+        <h2 class="st"><span class="en">Beyond the timetable</span><span class="tr">Dersin ötesinde</span></h2>
+
+        <div class="projs">
+          <article class="proj">
+            <div class="n">01</div>
+            <h4>Erasmus+<br>DigiCoNet</h4>
+            <div class="tag"><span class="en">International partnership</span><span class="tr">Uluslararası ortaklık</span></div>
+            <p><span class="en">A European partnership project on digital competences. Its international meeting was held in Romania with the school’s teachers taking part.</span>
+               <span class="tr">Dijital yeterlilikler üzerine bir Avrupa ortaklık projesi. Uluslararası toplantısı, okul öğretmenlerinin katılımıyla Romanya’da yapıldı.</span></p>
+            <div class="src">Erasmus+</div>
+          </article>
+
+          <article class="proj">
+            <div class="n">02</div>
+            <h4>eTwinning<br>quality labels</h4>
+            <div class="tag"><span class="en">National &amp; European</span><span class="tr">Ulusal ve Avrupa</span></div>
+            <p><span class="en">The school holds both National and European Quality Labels. A current project, <b>We Heal Our Earth</b>, is run with English teacher Alp Eşber.</span>
+               <span class="tr">Okul hem Ulusal hem Avrupa Kalite Ödülü’ne sahip. Güncel projelerden <b>We Heal Our Earth</b>, İngilizce öğretmeni Alp Eşber ile yürütülüyor.</span></p>
+            <div class="src">eTwinning</div>
+          </article>
+
+          <article class="proj">
+            <div class="n">03</div>
+            <h4>TÜBİTAK<br>4006</h4>
+            <div class="tag"><span class="en">Science fair programme</span><span class="tr">Bilim fuarı programı</span></div>
+            <p><span class="en">Student-led research is presented under TÜBİTAK’s 4006 science fair programme, with projects shown to a public audience.</span>
+               <span class="tr">Öğrenci araştırmaları TÜBİTAK 4006 bilim fuarı programı kapsamında yürütülüyor ve geniş bir izleyiciye sunuluyor.</span></p>
+            <div class="src">TÜBİTAK</div>
+          </article>
+        </div>
+
+        <div class="award">
+          <span class="en"><b>Two quality labels in one year.</b> eTwinning National Quality Label and European Quality Label.</span>
+          <span class="tr"><b>Bir yılda iki kalite ödülü.</b> eTwinning Ulusal Kalite Ödülü ve Avrupa Kalite Ödülü.</span>
+          <span class="tagm">2026</span>
+        </div>
+      </section>
+
+      <!-- ============ 7 · LGS ============ -->
+      <section class="slide" aria-label="Admission data">
+        <div class="kick"><i></i><span class="en">Admission · LGS</span><span class="tr">Kabul · LGS</span></div>
+        <h2 class="st"><span class="en">Base score, five years</span><span class="tr">Taban puan, beş yıl</span></h2>
+
+        <div class="adm">
+          <div>
+            <div class="chart">
+              <div class="col">
+                <div class="stack"><span class="bv">368.896</span><span class="bf" style="height:57px"></span></div>
+                <span class="bl">2021</span>
+              </div>
+              <div class="col">
+                <div class="stack"><span class="bv">390.645</span><span class="bf" style="height:122px"></span></div>
+                <span class="bl">2022</span>
+              </div>
+              <div class="col">
+                <div class="stack"><span class="bv">419.004</span><span class="bf" style="height:207px"></span></div>
+                <span class="bl">2023</span>
+              </div>
+              <div class="col">
+                <div class="stack"><span class="bv">400.538</span><span class="bf" style="height:152px"></span></div>
+                <span class="bl">2024</span>
+              </div>
+              <div class="col hl">
+                <div class="stack"><span class="bv">387.169</span><span class="bf" style="height:112px"></span></div>
+                <span class="bl">2025</span>
+              </div>
+            </div>
+            <div class="basis">
+              <div><b>%9,53</b><span class="en">percentile</span><span class="tr">yüzdelik</span></div>
+              <div><b>%11,59</b><span class="en">percentile</span><span class="tr">yüzdelik</span></div>
+              <div><b>%11,96</b><span class="en">percentile</span><span class="tr">yüzdelik</span></div>
+              <div><b>%12,74</b><span class="en">percentile</span><span class="tr">yüzdelik</span></div>
+              <div><b>%12,75</b><span class="en">percentile</span><span class="tr">yüzdelik</span></div>
+            </div>
+          </div>
+
+          <div class="hlbox">
+            <div class="k">2025 LGS placement</div>
+            <div class="n">387.169</div>
+            <div class="d"><span class="en">Base score of the last published placement round.</span>
+              <span class="tr">Yayımlanmış son yerleştirme döneminin taban puanı.</span></div>
+            <div class="r">
+              <div><span><span class="en">Percentile</span><span class="tr">Yüzdelik dilim</span></span><b>%12,75</b></div>
+              <div><span><span class="en">Quota</span><span class="tr">Kontenjan</span></span><b>150</b></div>
+              <div><span><span class="en">Preference code</span><span class="tr">Tercih kodu</span></span><b>23494</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="discl">
+          <span class="en">Source: liseler.com.tr, republished LGS placement data for 2021–2025. Placement depends on the percentile band, the quota of the year and the order of preferences; these figures are not a prediction.</span>
+          <span class="tr">Kaynak: liseler.com.tr, 2021–2025 için yeniden yayımlanmış LGS yerleştirme verileri. Yerleştirme; yüzdelik dilime, o yılın kontenjanına ve tercih sırasına bağlıdır; bu rakamlar tahmin değildir.</span>
+        </div>
+      </section>
+
+      <!-- ============ 8 · KAPANIŞ ============ -->
+      <section class="slide" aria-label="Contact">
+        <div class="kick"><i></i><span class="en">Contact &amp; visit</span><span class="tr">İletişim ve ziyaret</span></div>
+
+        <div class="close">
+          <div>
+            <h2><span class="en">Come and<br><em>see the school.</em></span><span class="tr">Gelin, okulu<br><em>yerinde görün.</em></span></h2>
+
+            <div class="clist">
+              <div class="crow">
+                <div class="k"><span class="en">Address</span><span class="tr">Adres</span></div>
+                <div class="v">Selahattin Eyyübi Mah. 3845 Sk. No: 26
+                  <small>Yüreğir / Adana</small></div>
+              </div>
+              <div class="crow">
+                <div class="k"><span class="en">Phone</span><span class="tr">Telefon</span></div>
+                <div class="v">+90 322 328 93 30
+                  <small><span class="en">Fax +90 322 328 64 40</span><span class="tr">Faks +90 322 328 64 40</span></small></div>
+              </div>
+              <div class="crow">
+                <div class="k"><span class="en">E-mail</span><span class="tr">E-posta</span></div>
+                <div class="v">964322@meb.k12.tr</div>
+              </div>
+              <div class="crow">
+                <div class="k"><span class="en">Transport</span><span class="tr">Ulaşım</span></div>
+                <div class="v"><span class="en">Buses 110 · 113 · 114</span><span class="tr">Otobüs 110 · 113 · 114</span>
+                  <small><span class="en">Yüreğir–Başkent and Kiremithane minibuses</span><span class="tr">Yüreğir–Başkent ve Kiremithane minibüsleri</span></small></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qrcard">
+            <div id="qr"></div>
+            <div class="qt"><span class="en">Scan for the website</span><span class="tr">Site için tara</span></div>
+            <div class="qu">yurhal.meb.k12.tr</div>
+            <div class="em">
+              <span class="plate b" id="plateEnd">
+                <img class="mebimg" alt="Ministry of National Education emblem"
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Milli_E%C4%9Fitim_Bakanl%C4%B1%C4%9F%C4%B1_Logo.svg/512px-Milli_E%C4%9Fitim_Bakanl%C4%B1%C4%9F%C4%B1_Logo.svg.png"
+                  onerror="logoFail(this)">
+                <span class="fb">MEB</span>
+              </span>
+              <span><span class="en">Republic of Türkiye<br>Ministry of National Education</span>
+                    <span class="tr">T.C.<br>Millî Eğitim Bakanlığı</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footmark"><b>Teşekkürler</b> · <span class="en">Thank you</span><span class="tr">Sorularınızı bekliyoruz</span></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= KONTROLLER ================= -->
+<div class="nav">
+  <button class="nb" id="prev" aria-label="Previous slide">‹</button>
+  <div class="cnt"><b id="cur">1</b> / <span id="tot">8</span></div>
+  <button class="nb" id="next" aria-label="Next slide">›</button>
+  <div class="prog"><i id="bar"></i></div>
+  <div class="lng" role="group" aria-label="Language">
+    <button data-lang-btn="tr" aria-pressed="false">TR</button>
+    <button data-lang-btn="en" aria-pressed="true">EN</button>
+  </div>
+  <button class="tb" id="tocBtn"><span class="lbl"><span class="en">Contents</span><span class="tr">İçindekiler</span></span> ☰</button>
+  <button class="tb" id="notesBtn" aria-pressed="false"><span class="lbl"><span class="en">Notes</span><span class="tr">Notlar</span></span> N</button>
+  <button class="tb" id="fsBtn"><span class="lbl"><span class="en">Fullscreen</span><span class="tr">Tam ekran</span></span> ⤢</button>
+  <button class="tb" onclick="window.print()"><span class="lbl"><span class="en">PDF</span><span class="tr">PDF</span></span> ⎙</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="panel" id="notes">
+  <div class="nh"><span class="en">Speaker notes</span><span class="tr">Konuşmacı notları</span></div>
+  <div class="nt" id="notesText"></div>
+  <div class="nk"><span class="en">Press N to hide · ← → to change slide</span><span class="tr">Gizlemek için N · slayt için ← →</span></div>
+</div>
+
+<div class="panel" id="toc">
+  <div class="th">
+    <b><span class="en">Contents</span><span class="tr">İçindekiler</span></b>
+    <button id="tocClose" aria-label="Close">×</button>
+  </div>
+  <ol id="tocList"></ol>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" onerror="window.qrFail=true"></script>
+<script>
+(function(){
+  'use strict';
+
+  var lang = 'en';
+  var body = document.body;
+
+  /* ---------- amblem yedeği ---------- */
+  window.logoFail = function(img){
+    if(!img.dataset.tried){
+      img.dataset.tried = '1';
+      img.src = 'https://upload.wikimedia.org/wikipedia/commons/c/cc/Milli_E%C4%9Fitim_Bakanl%C4%B1%C4%9F%C4%B1_Logo.svg';
+      return;
+    }
+    var p = img.closest('.plate');
+    if(p) p.classList.add('nofile');
+  };
+
+  /* ---------- slayt verisi ---------- */
+  var META = [
+    { en:'Cover',              tr:'Kapak',
+      nEn:'Open with the motto. The school is in Yüreğir, Adana; this is the 2026–2027 profile.',
+      nTr:'Sloganla açın. Okul Adana Yüreğir’de; sunum 2026–2027 profili.' },
+    { en:'Four numbers',       tr:'Dört rakam',
+      nEn:'580 students, 43 teachers, 26 classrooms — about 22 students per room. Library holds 3,955 volumes.',
+      nTr:'580 öğrenci, 43 öğretmen, 26 derslik — derslik başına yaklaşık 22 öğrenci. Kütüphanede 3.955 kitap.' },
+    { en:'Vision & mission',   tr:'Vizyon ve misyon',
+      nEn:'Official wording from the school website, translated. Keep the motto line for the end of this slide.',
+      nTr:'Okul sitesindeki resmî metnin çevirisi. Bu slaytın sonunda slogan cümlesini vurgulayın.' },
+    { en:'Campus',             tr:'Kampüs',
+      nEn:'Nine spaces across five zones. Say clearly that the drawing is schematic, not an architectural plan.',
+      nTr:'Beş bölgede dokuz mekân. Çizimin mimari plan değil, şema olduğunu açıkça söyleyin.' },
+    { en:'School day',         tr:'Okul günü',
+      nEn:'Single shift, 08:30–15:40, five days. English is the first foreign language; fibre network throughout.',
+      nTr:'Tek vardiya, 08.30–15.40, beş gün. Birinci yabancı dil İngilizce; kampüste fiber ağ.' },
+    { en:'Projects',           tr:'Projeler',
+      nEn:'Three programme lines: Erasmus+ DigiCoNet, eTwinning with two quality labels, TÜBİTAK 4006.',
+      nTr:'Üç program: Erasmus+ DigiCoNet, iki kalite ödüllü eTwinning, TÜBİTAK 4006.' },
+    { en:'Admission',          tr:'Kabul',
+      nEn:'2025: base score 387.169, 12.75th percentile, 150 places, preference code 23494. Not a prediction.',
+      nTr:'2025: taban puan 387,169, yüzdelik %12,75, 150 kontenjan, tercih kodu 23494. Tahmin değil.' },
+    { en:'Contact',            tr:'İletişim',
+      nEn:'Invite questions. Address, phone, e-mail and the QR code stay on screen.',
+      nTr:'Soruları davet edin. Adres, telefon, e-posta ve QR kod ekranda kalıyor.' }
+  ];
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var idx = 0;
+
+  /* ---------- ölçekleme ---------- */
+  var deck = document.getElementById('deck');
+  var wrap = document.getElementById('wrap');
+
+  function fit(){
+    var padX = 40, padY = 96;
+    var s = Math.min((window.innerWidth - padX) / 1280, (window.innerHeight - padY) / 720);
+    s = Math.max(0.2, s);
+    deck.style.transform = 'scale(' + s + ')';
+    wrap.style.width = (1280 * s) + 'px';
+    wrap.style.height = (720 * s) + 'px';
+  }
+  window.addEventListener('resize', fit);
+
+  /* ---------- gezinme ---------- */
+  var curEl = document.getElementById('cur');
+  var totEl = document.getElementById('tot');
+  var barEl = document.getElementById('bar');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+
+  totEl.textContent = total;
+
+  function show(n){
+    if(n < 0) n = 0;
+    if(n > total - 1) n = total - 1;
+    if(n === idx && slides[n].classList.contains('active')) return;
+    slides[idx].classList.remove('active');
+    idx = n;
+    slides[idx].classList.add('active');
+    curEl.textContent = idx + 1;
+    barEl.style.width = ((idx + 1) / total * 100) + '%';
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === total - 1;
+    renderNotes();
+    highlightToc();
+    if(location.hash !== '#s' + (idx + 1)) history.replaceState(null, '', '#s' + (idx + 1));
+  }
+
+  function next(){ show(idx + 1); }
+  function prev(){ show(idx - 1); }
+
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
+
+  /* ---------- notlar ---------- */
+  var notesPanel = document.getElementById('notes');
+  var notesText = document.getElementById('notesText');
+  var notesBtn = document.getElementById('notesBtn');
+
+  function renderNotes(){
+    var m = META[idx];
+    notesText.textContent = lang === 'tr' ? m.nTr : m.nEn;
+  }
+
+  function toggleNotes(force){
+    var open = (force === undefined) ? !notesPanel.classList.contains('open') : force;
+    notesPanel.classList.toggle('open', open);
+    notesBtn.classList.toggle('on', open);
+    notesBtn.setAttribute('aria-pressed', String(open));
+  }
+  notesBtn.addEventListener('click', function(){ toggleNotes(); });
+
+  /* ---------- içindekiler ---------- */
+  var toc = document.getElementById('toc');
+  var scrim = document.getElementById('scrim');
+  var tocList = document.getElementById('tocList');
+
+  tocList.innerHTML = META.map(function(m, i){
+    return '<li><button data-go="' + i + '"><span class="n">' + (i + 1) + '</span>' +
+           '<span class="en">' + m.en + '</span><span class="tr">' + m.tr + '</span></button></li>';
+  }).join('');
+
+  function highlightToc(){
+    Array.prototype.forEach.call(tocList.querySelectorAll('button'), function(b){
+      b.classList.toggle('cur', Number(b.dataset.go) === idx);
+    });
+  }
+
+  function openToc(force){
+    var open = (force === undefined) ? !toc.classList.contains('open') : force;
+    toc.classList.toggle('open', open);
+    scrim.classList.toggle('open', open && !notesPanel.classList.contains('open'));
+    highlightToc();
+  }
+
+  document.getElementById('tocBtn').addEventListener('click', function(){ openToc(); });
+  document.getElementById('tocClose').addEventListener('click', function(){ openToc(false); scrim.classList.remove('open'); });
+
+  tocList.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-go]');
+    if(!b) return;
+    show(Number(b.dataset.go));
+    openToc(false);
+    scrim.classList.remove('open');
+  });
+
+  scrim.addEventListener('click', function(){
+    openToc(false);
+    toggleNotes(false);
+    scrim.classList.remove('open');
+  });
+
+  /* ---------- tam ekran ---------- */
+  var fsBtn = document.getElementById('fsBtn');
+  fsBtn.addEventListener('click', function(){
+    if(!document.fullscreenElement){
+      (document.documentElement.requestFullscreen || function(){}).call(document.documentElement);
+    }else{
+      document.exitFullscreen();
+    }
+  });
+
+  /* ---------- klavye ---------- */
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target.tagName || '').toLowerCase();
+    if(tag === 'input' || tag === 'textarea') return;
+
+    switch(e.key){
+      case 'ArrowRight': case 'PageDown': case ' ':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'PageUp':
+        e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); show(0); break;
+      case 'End': e.preventDefault(); show(total - 1); break;
+      case 'n': case 'N':
+        toggleNotes(); scrim.classList.remove('open'); break;
+      case 'c': case 'C':
+        openToc(); break;
+      case 'f': case 'F':
+        fsBtn.click(); break;
+      case 'Escape':
+        openToc(false); toggleNotes(false); scrim.classList.remove('open'); break;
+    }
+  });
+
+  /* ---------- dil ---------- */
+  function setLang(l){
+    lang = l;
+    body.dataset.lang = l;
+    document.documentElement.lang = l;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lang-btn]'), function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.langBtn === l));
+    });
+    renderNotes();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang-btn]'), function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.langBtn); });
+  });
+
+  /* ---------- QR ---------- */
+  function initQR(){
+    var el = document.getElementById('qr');
+    if(window.QRCode && !window.qrFail){
+      new QRCode(el, {
+        text:'https://yurhal.meb.k12.tr', width:420, height:420,
+        colorDark:'#0E2A54', colorLight:'#FFFFFF',
+        correctLevel:QRCode.CorrectLevel.M
+      });
+    }else{
+      el.innerHTML = '<div style="width:150px;height:150px;display:grid;place-items:center;' +
+        'font:11px/1.3 Arial;color:#0E2A54;text-align:center">QR<br>yurhal.meb.k12.tr</div>';
+    }
+  }
+
+  /* ---------- başlat ---------- */
+  var start = 0;
+  var m = /^#s(\d+)$/.exec(location.hash || '');
+  if(m){ var k = Number(m[1]) - 1; if(k >= 0 && k < total) start = k; }
+
+  setLang('en');
+  initQR();
+  fit();
+  slides.forEach(function(s, i){ s.classList.toggle('active', i === start); });
+  idx = start;
+  curEl.textContent = idx + 1;
+  barEl.style.width = ((idx + 1) / total * 100) + '%';
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === total - 1;
+  renderNotes();
+  highlightToc();
+
+  window.addEventListener('beforeprint', function(){ deck.style.transform = 'none'; wrap.style.height = 'auto'; });
+  window.addEventListener('afterprint', fit);
+})();
+</script>
+</body>
+</html>
